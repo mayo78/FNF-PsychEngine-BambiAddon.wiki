@@ -1,14 +1,14 @@
 # Functions
 
-## setVar(variable:String, value:Dynamic)/getVar(variable:String)/removeVar(variable:String)
+### setVar(variable:String, value:Dynamic)/getVar(variable:String)/removeVar(variable:String)
 
 shortcuts to accessing game.variables
 
-## runLuaCode(code:String)
+### runLuaCode(code:String)
 
 runs lua code (only for standalone hscripts!)
 
-## Note
+### Note
 
 Every single lua function from funkinlua is included with every hscript instance
 
