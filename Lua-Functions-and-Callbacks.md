@@ -108,11 +108,9 @@ sets a field inside the variables map, usually used by hscript
 
 called when every lua script is finished loading
 
-## onCall(event:String, args:Array<Dynamic>)
+### onCall(event:String, args:Array<Dynamic>)
 
 called every time another function is called
-
-###
 
 # TitleState
 
@@ -142,4 +140,52 @@ like onBeatHit, but for the intro text
 
 this is called when the intro ends
 
-# 
+# MainMenuState
+
+## Callbacks
+
+### onExit()
+
+Can be stopped with Function_Stop
+
+called when the user exits the state
+
+### onExitPost()
+
+called right before the state is about to switch
+
+### onAccept()
+
+called when the user accepts
+
+### onSelect()
+
+Can be stopped with Function_Stop
+
+called when the game is about to switch to a new state
+
+# FreeplayState
+
+## Functions
+
+### getSongs()
+
+returns an array of objects, theres an object for each song that contains things like the song name, color, character, ect. ex:
+
+```lua
+for i,song in pairs(getSongs()) do
+    debugPrint(song.songName)
+end
+```
+
+### addGameplayChanger(changer)
+
+adds a gameplay changer from a table. The table has all the properties named out, to see what properties you can have you can see the typedef [here](https://github.com/mayo78/FNF-PsychEngine-BambiAddon/blob/main/source/GameplayChangersSubstate.hx#L404), ex:
+```lua
+addGameplayChanger{
+    text = 'cool mode',
+    type = 'bool',
+    variable = 'coolmode',
+    defaultValue = false
+}
+```
