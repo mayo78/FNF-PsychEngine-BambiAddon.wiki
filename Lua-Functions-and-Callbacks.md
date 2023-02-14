@@ -180,6 +180,8 @@ end
 
 ### addGameplayChanger(changer)
 
+**ONLY USE IN THE `getOptions` CALLBACK!**
+
 adds a gameplay changer from a table. The table has all the properties named out, to see what properties you can have you can see the typedef [here](https://github.com/mayo78/FNF-PsychEngine-BambiAddon/blob/main/source/GameplayChangersSubstate.hx#L404), ex:
 ```lua
 addGameplayChanger{
@@ -189,3 +191,57 @@ addGameplayChanger{
     defaultValue = false
 }
 ```
+
+## Callbacks
+
+### onAddSong(songName, weekNum, songCharacter, color)
+
+Can be stopped with Function_Stop
+
+called when a song is added to the song list
+
+### onExit()
+
+Can be stopped with Function_Stop
+
+called when the user exits the state
+
+### onExitPost()
+
+called right before the state is about to switch
+
+### onSongPicked(songLowercase, curDifficulty, pressingShift)
+
+Can be stopped with Function_Stop
+
+called before the song json is loaded, only stop this for things like the dnb 3.0 terminal
+
+### onSongLoaded(songLowercase, curDifficulty, pressingShift)
+
+Can be stopped with Function_Stop
+
+called after the song is successfully loaded, use this for character select screens so you can just switchState 'playstate'
+
+### onSongResetScore(song, difficulty, character)
+
+called when the user resets the score to a song
+
+### onChangeDifficulty(change)
+
+called when the user changes the difficulty
+
+### onChangeDifficultyPost(change)
+
+called after the difficulty was changed
+
+### onChangeSelection(change, playedSound)
+
+called when the user changes the song
+
+### onChangeSelectionPost(change, playedSound)
+
+called after the song was changed
+
+### getOptions()
+
+called when the gameplay changers are added
