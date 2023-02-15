@@ -268,3 +268,9 @@ addOption{
     defaultValue = false
 }
 ```
+
+## Callbacks
+
+### onOptionsAdded(title)
+
+called when the options in that specific state are loaded, this is where you can add your own options
