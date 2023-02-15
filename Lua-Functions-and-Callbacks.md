@@ -187,7 +187,7 @@ adds a gameplay changer from a table. The table has all the properties named out
 addGameplayChanger{
     text = 'cool mode',
     type = 'bool',
-    variable = 'coolmode',
+    variable = 'coolmode', --variable to get with getGameplayChanger
     defaultValue = false
 }
 ```
@@ -245,3 +245,26 @@ called after the song was changed
 ### getOptions()
 
 called when the gameplay changers are added
+
+# OptionsState (and its substates)
+
+## Functions
+
+### addState(state:String)
+
+use this to add another option menu
+
+### addOption(option)
+
+**ONLY USE IN THE `onOptionsAdded` CALLBACK!**
+
+adds an option from a table. The table has all the properties named out, to see what properties you can have you can see the typedef [here](https://github.com/mayo78/FNF-PsychEngine-BambiAddon/blob/main/source/options/Option.hx#L26), ex:
+```lua
+addOption{
+    name = 'side scroll',
+    description = 'the notes go SIDEWAYS!',
+    variable = 'sidescroll',
+    type = 'bool',
+    defaultValue = false
+}
+```
