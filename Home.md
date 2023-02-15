@@ -1,6 +1,6 @@
 Welcome to the FNF-PsychEngine-BambiAddon wiki!
 
-# Small tutorials:
+# Small tutorials for bambi addon features:
 
 # Making a custom state:
 
